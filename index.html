@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101d3e">
+  <meta name="description" content="Navidad que nos reúne. Descubre las opciones navideñas de Colácteos en un catálogo digital de páginas interactivas.">
+  <title>Navidad que nos reúne | Colácteos</title>
+  <style>
+  @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Book.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap;}
+  @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Book-Italic.otf") format("opentype");font-style:italic;font-weight:400;font-display:swap;}
+  @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Bold.otf") format("opentype");font-style:normal;font-weight:700;font-display:swap;}
+  @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Bold-Italic.otf") format("opentype");font-style:italic;font-weight:700;font-display:swap;}
+  @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Black.otf") format("opentype");font-style:normal;font-weight:900;font-display:swap;}
+  :root { color-scheme: dark; --blue:#111f46; --ink:#101a34; --gold:#e9bb52; --red:#f0445b; --paper:#f9efd9; --white:#fffdf6; }
+  * { box-sizing:border-box; }
+  html { min-height:100%; background:#08142c; }
+  body { margin:0; min-height:100vh; min-height:100dvh; overflow-x:hidden; color:#fffaf0; font-family:"Graviola Soft",system-ui,sans-serif;font-weight:400;
+    background: radial-gradient(ellipse 65% 55% at 50% 46%, #344778 0%,#162b51 52%,#081329 100%); }
+  button,a { font:inherit; }
+  button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  button:focus-visible,a:focus-visible,input:focus-visible { outline:3px solid #ffd983; outline-offset:4px; }
+  .starfield {pointer-events:none; position:fixed; inset:0; overflow:hidden; opacity:.7;
+    background-image:radial-gradient(circle,rgba(255,227,159,.82) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.6) 0 .8px,transparent 1.3px);
+    background-size: 149px 157px,201px 219px; background-position:0 0,79px 117px; }
+  .starfield:after { content:""; position:absolute;inset:0; opacity:.5; background: radial-gradient(ellipse 56% 50% at 50% 38%,transparent 40%,#010819 100%); }
+  .ribbon { height:8px; background:linear-gradient(90deg,#9b2037,#ec435c 15%,#ce193b 35%,#ffe19c 50%,#c91835 65%,#eb4059 85%,#9e1b37); box-shadow:0 3px 20px #e6444f55;position:relative;z-index:1; }
+  .app { min-height:calc(100dvh - 8px);position:relative;z-index:1; display:flex; flex-direction:column; align-items:center; padding:21px 24px 17px; }
+  header {text-align:center; width:100%; max-width:1050px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:12px;}
+  .identity {display:flex;align-items:center;gap:13px;min-width:0;text-align:left;}
+  .logo-scene {position:relative;isolation:isolate;width:250px;height:78px;flex-shrink:0;}
+  .brand-logo {position:relative;z-index:2;width:100%;height:70px;display:block;object-fit:cover;object-position:center;background:transparent;filter:drop-shadow(0 5px 8px #030a1999);}
+  .logo-snow {position:absolute;z-index:1;left:14%;right:12%;bottom:2px;height:15px;border-radius:55% 55% 30% 30% / 100% 100% 40% 40%;background:linear-gradient(180deg,#fffdfa,#dce9f7);box-shadow:0 2px 6px #0a173e66;}
+  .logo-flake {position:absolute;z-index:3;color:#ecf6ff;font-family:Georgia,serif;font-size:16px;line-height:1;text-shadow:0 0 7px #ffffffbb;pointer-events:none;animation:logoFlakeFloat 4s ease-in-out infinite;}
+  .logo-flake.one {left:3%;top:8px;}
+  .logo-flake.two {right:1%;top:21px;font-size:12px;animation-delay:-1.7s;}
+  .logo-flake.three {right:13%;top:0;font-size:10px;animation-delay:-2.8s;}
+  @keyframes logoFlakeFloat {0%,100% {transform:translateY(0) rotate(-12deg);opacity:.65}50% {transform:translateY(-5px) rotate(14deg);opacity:1}}
+  .eyebrow {color:#f6cc73;letter-spacing:.18em;font-size:10px;font-weight:700;text-transform:uppercase;}
+  h1 {font-size:clamp(20px,2.7vw,31px);font-weight:900;line-height:1.05;letter-spacing:-.035em;margin:4px 0 0;}
+  .header-side {display:flex;align-items:center;gap:10px;}
+  .tagline {font-size:13px;max-width:250px;color:#dfdfeb;text-align:right;line-height:1.45;font-style:italic;}
+  .frame {width:100%;max-width:1100px;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;min-height:0;}
+  .section-title {margin:3px 0 2px;text-align:center;font-size:11px;letter-spacing:.2em;font-weight:700;color:#ffe09c;text-transform:uppercase;}
+  .desk-wrap {position:relative; padding:14px 12px 21px; max-width:100%;}
+  .desk-wrap::before {content:"";position:absolute;inset:8% 6% 1%;border-radius:50%;box-shadow:0 26px 54px 28px #0208149c;pointer-events:none;}
+  .desktop-book { --page-ratio: 0.7676056338; position:relative; width:min(92vw,930px,calc(68dvh * 1.5352112676));aspect-ratio:2180 / 1420;perspective:2200px;isolation:isolate;
+    user-select:none; -webkit-user-select:none; touch-action:pan-y; cursor:pointer; }
+  .book-board {position:absolute;inset:0;border-radius:5px 13px 13px 5px; background:#f3e7d1;box-shadow:0 18px 45px #0009,0 0 0 3px #f2cd84,0 0 0 6px #243153;}
+  .page-floor {position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:linear-gradient(110deg,#f9eed9,#eadac0);}
+  .page-floor.left {left:0;border-radius:7px 0 0 7px;box-shadow:inset -25px 0 28px -22px #0b0b245c;}
+  .page-floor.right {right:0;border-radius:0 7px 7px 0;box-shadow:inset 18px 0 25px -20px #0b0b2448;}
+  .inside {height:100%;padding:11%; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+    background:radial-gradient(circle at 50% 45%,#334b84,#182b58 72%,#0f2144);color:#ffe7b5;}
+  .intro-snowflake {display:block;font-family:Georgia,serif;font-size:clamp(47px,6vw,83px);line-height:1;color:#f7d58a;text-shadow:0 0 14px #ffdfa47a;animation:snowflakeFloat 5.5s ease-in-out infinite;}
+  .intro-rule {display:block;width:58px;height:2px;border-radius:3px;background:linear-gradient(90deg,transparent,#f7d58a,transparent);}
+  .inside strong {font-size:clamp(19px,2.3vw,31px);font-weight:900;line-height:1.15;text-wrap:balance;}
+  .inside em {font-weight:700;font-style:italic;color:#fff0c6;}
+  @keyframes snowflakeFloat {0%,100% {transform:translateY(0) rotate(-8deg) scale(1)}50% {transform:translateY(-8px) rotate(8deg) scale(1.06)}}
+  .sheet { position:absolute;top:0;left:50%;height:100%;width:50%;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(0deg); transition:transform 850ms cubic-bezier(.23,.65,.13,1); }
+  .sheet.flipped {transform:rotateY(-180deg);}
+  .sheet .face { position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#faf0dd;box-shadow:inset 0 0 0 1px #f4e0bb; }
+  .sheet .front {transform:rotateY(0deg);border-radius:0 7px 7px 0; box-shadow:6px 3px 8px #080d1d38, inset 2px 0 4px #080d1d3d;}
+  .sheet .back {transform:rotateY(180deg);border-radius:7px 0 0 7px;box-shadow:-6px 3px 12px #080d1d44,inset -3px 0 9px #080d1d38;}
+  .sheet .face img {width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;}
+  .sheet .face:after {content:"";position:absolute;inset:0;pointer-events:none;opacity:.48;
+    background:linear-gradient(90deg,rgba(19,14,32,.20),transparent 9%,transparent 86%,rgba(21,13,15,.10));mix-blend-mode:multiply;}
+  .sheet .back:after {background:linear-gradient(270deg,rgba(18,14,25,.26),transparent 10%,transparent 93%,rgba(29,18,19,.09));}
+  .book-seam {position:absolute;inset:0 auto 0 50%;width:4px;transform:translateX(-50%);background:linear-gradient(90deg,#271f2b77,#faeddb80,#241a2670);z-index:50;opacity:.6;pointer-events:none;}
+  .book-edge {position:absolute;left:1%;right:1%;height:5px;bottom:-6px;border-radius:50%;background:linear-gradient(90deg,#b69f77,#fff6e8,#b59a70);filter:blur(.3px);opacity:.8;pointer-events:none;}
+  .mobile-shell { display:none; position:relative; padding:12px 9px 21px;max-width:100%; }
+  .mobile-book { position:relative;width:min(82vw,420px,calc(65dvh * .7676056338));aspect-ratio:1090/1420; perspective:1750px;overflow:hidden; border-radius:4px 9px 9px 4px;isolation:isolate;background:#faeddb;
+    box-shadow:0 0 0 3px #f5ce85,0 0 0 6px #1f315c,0 22px 46px #0007;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:pointer; }
+  .mobile-leaf {position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 850ms cubic-bezier(.23,.65,.13,1);}
+  .mobile-leaf.flipped {transform:rotateY(-179.9deg);}
+  .mobile-leaf .mobile-face {position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff4e2;}
+  .mobile-leaf .mobile-face img {width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;}
+  .mobile-leaf .inside strong {font-size:clamp(22px,6.2vw,33px);}
+  .mobile-leaf .mobile-face:after {position:absolute;inset:0;content:"";pointer-events:none;background:linear-gradient(90deg,#15112624,transparent 12%,transparent 90%,#15112612);}
+  .mobile-leaf .mobile-back {transform:rotateY(180deg);background:#eee1ce;}
+  .mobile-leaf .mobile-back:after {position:absolute;inset:0;content:"";background:repeating-linear-gradient(0deg,#00000005 0 1px,transparent 1px 5px);}
+  .mobile-book:after {content:"";position:absolute;inset:0 auto 0 0;width:5px;z-index:50;pointer-events:none;background:linear-gradient(90deg,#1e1b2999,#ffffff4d,transparent);}
+  .turning .front::before, .turning .back::before, .turning .mobile-face:first-child::before {content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,#0608175b,transparent 30%,#ffffff38 55%,#05081857 96%);animation:pageShade 850ms ease-in-out;}
+  .turning .front img, .turning .back img, .turning .mobile-face:first-child img {transform-origin:0 50%;animation:paperFlex 850ms cubic-bezier(.23,.65,.13,1);}
+  @keyframes paperFlex {0%,100% {transform:scaleX(1) skewY(0)}25% {transform:scaleX(.985) skewY(-.5deg)}50% {transform:scaleX(.935) skewY(-1.5deg)}75% {transform:scaleX(.975) skewY(-.4deg)}}
+  @keyframes pageShade {0%,100% {opacity:0}42%{opacity:.9}60%{opacity:.72}}
+  .navzone {position:absolute;top:0;bottom:0;width:14%;z-index:60;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 200ms;pointer-events:none;}
+  .navzone.left {left:0;background:linear-gradient(90deg,#0b163555,transparent);}
+  .navzone.right {right:0;background:linear-gradient(270deg,#0b163555,transparent);}
+  .navzone span {background:#14244fba;border:1px solid #e8bf70a0;border-radius:99px;padding:9px 11px;font-size:16px;box-shadow:0 3px 18px #0004;}
+  .desktop-book:hover .navzone,.mobile-book:hover .navzone {opacity:1;}
+  .viewer-footer { width:min(92vw,930px); display:flex;flex-direction:column;gap:11px;align-items:center;padding-top:0;}
+  .hint {display:flex;align-items:center;justify-content:center;gap:9px;color:#d8d4d7;font-size:12px;font-style:italic;text-align:center;margin:0;min-height:18px;}
+  .hint svg {height:15px;width:15px;color:#fad27a;}
+  .controlbar {width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 13px;border-radius:19px;border:1px solid #ecd8a533;
+    background:linear-gradient(180deg,#22365dbd,#152444dd);box-shadow:0 8px 30px #0004;backdrop-filter:blur(20px);}
+  .group {display:flex;align-items:center;gap:8px;}
+  .icon-btn {border:1px solid #eecb8a3b;min-width:40px;min-height:40px;border-radius:12px;background:#ffffff0d;color:#fff2d4;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .15s,border-color .15s;}
+  .icon-btn:hover:not(:disabled) {background:#ffffff27;border-color:#f6d5948e; transform:translateY(-1px);}
+  .icon-btn:disabled {opacity:.28;cursor:not-allowed;}
+  .icon-btn svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .button-copy {padding:0 12px;white-space:nowrap;color:#ffefc9;font-size:12px;font-weight:700;}
+  .counter {display:flex;flex-direction:column;align-items:center;gap:4px;min-width:115px;}
+  .counter strong {font-size:12px;color:#fff9ee;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em;}
+  .dots {display:flex;justify-content:center;gap:5px;}
+  .dot {height:4px;width:20px;border-radius:8px;background:#8c96b1;transition:background .3s,transform .3s;}
+  .dot.active {background:#f8cd71;transform:scaleY(1.35);}
+  .action-row {display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:1px;}
+  .small-action {text-decoration:none;color:#f0e4d1;font-size:12px;border:1px solid #efcc7847;border-radius:999px;background:#101e3b91;padding:9px 13px;display:inline-flex;gap:7px;align-items:center;justify-content:center;cursor:pointer;}
+  .small-action:hover {background:#263c65;}
+  .small-action svg {height:15px;width:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .small-action.primary {background:#f6c86c;color:#20243d;border-color:#f8db97;font-weight:700;}
+  .small-action.primary:hover {background:#ffe2a2;}
+  .small-action:disabled {opacity:.4;cursor:not-allowed;}
+  .more-prompt {display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:100%;padding:9px 13px;border:1px solid #f3ca79a6;border-radius:15px;background:linear-gradient(110deg,#8e1d36,#b62d45 55%,#83213b);box-shadow:0 8px 24px #0006;text-align:center;color:#fff8e9;}
+  .more-prompt[hidden] {display:none;}
+  .more-prompt span {font-size:12px;font-weight:700;}
+  .more-prompt button {border:0;border-radius:99px;padding:9px 15px;background:#ffe19a;color:#17274f;font-size:13px;font-weight:900;box-shadow:0 3px 0 #ae7832;transition:transform .18s;}
+  .more-prompt button:hover {transform:translateX(4px);}
+  footer {max-width:1000px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;color:#d8d3cf7c;font-size:10px;letter-spacing:.03em;text-align:center;}
+  footer b {color:#ecd08a;font-weight:700;}
+  .contacts { position:fixed;inset:0;z-index:200;background:#030a1ebb;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;backdrop-filter:blur(9px); }
+  .contacts.open {display:flex;}
+  .dialog {width:min(100%,450px);max-height:calc(100dvh - 40px);overflow-y:auto;padding:25px;border:1px solid #c7a45a66;border-radius:21px;background:linear-gradient(155deg,#263e6c,#101d39);box-shadow:0 23px 70px #000b;position:relative;}
+  .dialog h2 {margin:0 30px 8px 0;font-size:25px;font-weight:900;}
+  .dialog p {font-size:13px;color:#e2d9d0;line-height:1.5;margin:0 0 14px;}
+  .contact-options {display:grid;gap:10px;}
+  .contact-card {padding:11px 12px 12px;border:1px solid #ffffff29;border-radius:14px;background:#ffffff0d;}
+  .contact-number {display:block;margin-bottom:8px;color:#fff2ce;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .contact-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .dialog .contact-action {display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:7px 9px;border:1px solid #efcc7866;border-radius:10px;background:#ffffff15;color:#fff1d2;text-decoration:none;font-size:13px;font-weight:700;transition:background .2s,transform .2s;}
+  .dialog .contact-action:hover {background:#ffffff2a;transform:translateY(-1px);}
+  .dialog .contact-action.whatsapp {background:#1f7d57;color:#fff;border-color:#65c696;}
+  .dialog .contact-action.whatsapp:hover {background:#279568;}
+  .contact-action svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+  .dialog .contact-note {margin:15px 0 0;font-size:11px;opacity:.8;font-style:italic;}
+  .close {position:absolute;right:18px;top:15px;color:#eee;border:0;background:transparent;font-size:28px;line-height:1;}
+  .toast {position:fixed;z-index:300;bottom:90px;left:50%;transform:translate(-50%,20px);padding:10px 18px;background:#fff3d9;color:#132343;box-shadow:0 8px 30px #0007;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-size:13px;font-weight:650;text-align:center;max-width:85vw;}
+  .toast.visible {opacity:1;transform:translate(-50%,0);}
+  .music-player {position:fixed;z-index:90;right:16px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;width:min(282px,calc(100vw - 24px));padding:10px 12px;border:1px solid #f3d59477;border-radius:17px;background:linear-gradient(155deg,#243865f2,#101e3df2);box-shadow:0 10px 28px #020b25a6;color:#fff6e3;backdrop-filter:blur(10px);}
+  .music-toggle {display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1px solid #f4d18f88;border-radius:13px;background:#f4d18f1f;color:#ffe5a2;}
+  .music-toggle:hover {background:#f4d18f38;}
+  .music-toggle svg {width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+  .music-waves {display:none;}
+  .music-player.playing:not(.muted) .music-waves {display:block;}
+  .music-player.playing:not(.muted) .music-slash {display:none;}
+  .music-controls {min-width:0;flex:1;}
+  .music-controls label {display:block;margin-bottom:3px;font-size:11px;font-weight:700;letter-spacing:.02em;}
+  .music-volume-row {display:flex;align-items:center;gap:7px;}
+  .music-volume-row input {width:100%;min-width:0;height:26px;margin:0;accent-color:#f6ce7f;cursor:pointer;}
+  .music-volume-row output {min-width:37px;text-align:right;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .confetti {position:fixed;pointer-events:none;inset:0;z-index:2;overflow:hidden;opacity:.4;}
+  .snow {position:absolute;top:-20px;font-size:12px;color:#ffdc99;animation:drift linear infinite;filter:drop-shadow(0 0 3px #ffd98a);}
+  @keyframes drift {to{transform:translate3d(38px,110vh,0) rotate(80deg)}}
+  @media (max-width:760px) {
+    .app {padding:15px 14px 19px;}
+    header {justify-content:center;margin-bottom:10px;}
+    .identity {flex-direction:column;text-align:center;gap:7px;}
+    .logo-scene {width:190px;height:65px;}
+    .brand-logo {height:53px;}
+    .logo-snow {height:12px;}
+    h1 {font-size:21px;}
+    .eyebrow {font-size:9px;letter-spacing:.17em;}
+    .header-side {display:none;}
+    .frame {justify-content:flex-start;gap:9px;}
+    .section-title {font-size:10px;}
+    .desk-wrap {display:none;}
+    .mobile-shell {display:block;}
+    .viewer-footer {width:100%;gap:9px;}
+    .hint {font-size:11px;}
+    .controlbar {padding:7px 8px; gap:6px;}
+    .group {gap:5px;}
+    .icon-btn {width:37px;height:37px;min-width:37px;min-height:37px;}
+    .button-copy {display:none;}
+    .counter {min-width:94px;}
+    .dot {width:13px;}
+    footer {font-size:9px;margin-top:12px;margin-bottom:78px;}
+  }
+  @media (max-width:375px) { .app {padding-inline:9px;} .mobile-book {width:min(76vw,calc(58dvh * .7676056338));}.small-action {padding:8px 10px;font-size:11px;} .dialog {padding:18px;} .dialog .contact-action {font-size:11px;gap:4px;padding:7px 5px;} .contact-action svg {width:14px;height:14px;} }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;} }
+  </style>
+</head>
+<body>
+  <div class="ribbon" aria-hidden="true"></div><div class="starfield" aria-hidden="true"></div><div class="confetti" id="confetti" aria-hidden="true"></div>
+  <main class="app">
+    <header>
+      <div class="identity">
+        <div class="logo-scene"><span class="logo-flake one" aria-hidden="true">❄</span><span class="logo-flake two" aria-hidden="true">❄</span><span class="logo-flake three" aria-hidden="true">✦</span><img class="brand-logo" src="logo-colacteos.png" alt="Colácteos"><span class="logo-snow" aria-hidden="true"></span></div>
+        <div><div class="eyebrow">Colácteos · Especial navideño</div><h1>Navidad que nos reúne</h1></div>
+      </div>
+      <div class="header-side"><div class="tagline">El sabor de nuestra tierra para compartir en familia.</div></div>
+    </header>
+    <section class="frame" aria-label="Catálogo digital de Navidad de Colácteos">
+      <p class="section-title">Explora nuestra colección</p>
+      <div class="desk-wrap">
+        <div class="desktop-book" id="desktopBook" aria-label="Catálogo de siete páginas con efecto de libro">
+          <div class="book-board"></div>
+          <div class="page-floor left"><div class="inside"><span class="intro-snowflake" aria-hidden="true">❄</span><span class="intro-rule" aria-hidden="true"></span><strong>Una Navidad para <em>compartir en familia</em></strong></div></div>
+          <div class="page-floor right"></div>
+          <div class="sheet" data-sheet="0"><div class="face front"><img src="" data-asset="0" alt="Página 1 del catálogo navideño" draggable="false"></div><div class="face back"><img src="" data-asset="1" alt="Página 2 del catálogo navideño" draggable="false"></div></div>
+          <div class="sheet" data-sheet="1"><div class="face front"><img src="" data-asset="2" alt="Página 3 del catálogo navideño" draggable="false"></div><div class="face back"><img src="" data-asset="3" alt="Página 4 del catálogo navideño" draggable="false"></div></div>
+          <div class="sheet" data-sheet="2"><div class="face front"><img src="" data-asset="4" alt="Página 5 del catálogo navideño" draggable="false"></div><div class="face back"><img src="" data-asset="5" alt="Página adicional 6" draggable="false"></div></div>
+          <div class="sheet" data-sheet="3"><div class="face front"><img src="" data-asset="6" alt="Página adicional 7" draggable="false"></div><div class="face back"></div></div>
+          <div class="book-seam"></div><div class="book-edge"></div>
+          <div class="navzone left"><span>❮</span></div><div class="navzone right"><span>❯</span></div>
+        </div>
+      </div>
+      <div class="mobile-shell">
+        <div class="mobile-book" id="mobileBook" aria-label="Catálogo de siete páginas con efecto de volteo">
+          <div class="mobile-leaf" data-page="0"><div class="mobile-face"><div class="inside"><span class="intro-snowflake" aria-hidden="true">❄</span><span class="intro-rule" aria-hidden="true"></span><strong>Una Navidad para <em>compartir en familia</em></strong></div></div><div class="mobile-face mobile-back"></div></div>
+          <div class="mobile-leaf" data-page="1"><div class="mobile-face"><img src="" data-asset="0" alt="Página 1 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
+          <div class="mobile-leaf" data-page="2"><div class="mobile-face"><img src="" data-asset="1" alt="Página 2 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
+          <div class="mobile-leaf" data-page="3"><div class="mobile-face"><img src="" data-asset="2" alt="Página 3 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
+          <div class="mobile-leaf" data-page="4"><div class="mobile-face"><img src="" data-asset="3" alt="Página 4 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
+          <div class="mobile-leaf" data-page="5"><div class="mobile-face"><img src="" data-asset="4" alt="Página 5 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
+          <div class="mobile-leaf" data-page="6"><div class="mobile-face"><img src="" data-asset="5" alt="Página adicional 6" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
+          <div class="mobile-leaf" data-page="7"><div class="mobile-face"><img src="" data-asset="6" alt="Página adicional 7" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
+          <div class="navzone left"><span>❮</span></div><div class="navzone right"><span>❯</span></div>
+        </div>
+      </div>
+      <div class="viewer-footer">
+        <div class="more-prompt" id="morePrompt" hidden><span>La colección principal termina aquí. ¡Hay más para celebrar!</span><button type="button" id="moreBtn">Continúa y conoce más <span aria-hidden="true">→</span></button></div>
+        <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8.5V5.7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-7"/><path d="m12 11-4 4m0 0-4-4m4 4V5"/></svg><span id="hintText">Haz clic en el borde o desliza para pasar las hojas</span></p>
+        <div class="controlbar">
+          <div class="group">
+            <button class="icon-btn" id="prev" aria-label="Página anterior" title="Anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="icon-btn" id="next" aria-label="Página siguiente" title="Siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="counter" aria-live="polite"><strong id="pageLabel">Página 01 / 07</strong><div class="dots" id="dots"></div></div>
+          <div class="group">
+            <button class="icon-btn" id="play" title="Reproducción automática" aria-label="Activar reproducción automática"><svg viewBox="0 0 24 24" id="playSvg"><path d="m9 5 10 7-10 7V5"/></svg><span class="button-copy" id="playText">Auto</span></button>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="small-action primary" id="contactBtn"><svg viewBox="0 0 24 24"><path d="M8 3h8l3 4v14H5V7l3-4Z"/><path d="M9 11h6M9 15h6"/></svg>Contactar y pedir</button>
+          <button class="small-action" id="downloadBtn"><svg viewBox="0 0 24 24"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 18v3h16v-3"/></svg>Guardar página</button>
+          <button class="small-action" id="shareBtn"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5M8 13l8 5"/></svg>Compartir</button>
+        </div>
+      </div>
+    </section>
+    <footer><span>Catálogo visual Colácteos</span><span>·</span><b>5 páginas principales + 2 adicionales</b><span>·</span><span>Desliza, explora y comparte</span></footer>
+  </main>
+  <div class="contacts" id="contacts" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="dialog">
+      <button class="close" id="closeContacts" aria-label="Cerrar">×</button>
+      <h2 id="contactTitle">¿Armamos tu ancheta?</h2>
+      <p>Elige un número y cuéntanos cómo quieres contactarnos.</p>
+      <div class="contact-options" id="contactOptions"></div>
+      <p class="contact-note">Precios, productos y disponibilidad: consultar directamente con Colácteos.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <aside class="music-player" id="musicPlayer" aria-label="Música navideña de fondo">
+    <audio id="christmasMusic" src="musica-navidad-original.wav" preload="none" loop></audio>
+    <button class="music-toggle" id="musicToggle" type="button" title="Activar música navideña" aria-label="Activar música navideña" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><g class="music-waves"><path d="M15.5 9c1.7 1.6 1.7 4.4 0 6"/><path d="M18.5 6c3.3 3.4 3.3 8.6 0 12"/></g><g class="music-slash"><path d="m16 9 5 6"/><path d="m21 9-5 6"/></g></svg>
+    </button>
+    <div class="music-controls"><label for="musicVolume">Música navideña</label><div class="music-volume-row"><input id="musicVolume" type="range" min="0" max="100" value="35" aria-label="Volumen de la música navideña"><output id="musicPercent" for="musicVolume">35 %</output></div></div>
+    <span class="sr-only" id="musicStatus" role="status"></span>
+  </aside>
+  <script src="site-config.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const config=window.COLACTEOS_CATALOG_CONFIG;
+    if(!config||!Array.isArray(config.pages)||config.pages.length!==7)throw new Error('Configura las siete páginas en site-config.js');
+    const assets=config.pages.map(item=>item.image);
+    const originals=config.pages.map(item=>item.download);
+    document.querySelectorAll('img[data-asset]').forEach(img=>{img.src=assets[Number(img.dataset.asset)]});
+    const contactOptions=document.getElementById('contactOptions');
+    const callIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l1 4-2 2a15 15 0 0 0 6 6l2-2 4 1v3c0 1-.9 2-2 2C10 19 5 14 5 5c0-1 .9-2 2-2Z"/></svg>';
+    const whatsappIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.2A8 8 0 1 1 20 11.5Z"/><path d="M8.5 8.5c.4 2.5 2.3 4.4 4.8 4.8l1.2-1.2 1.7.8"/></svg>';
+    for(const contact of config.contacts||[]){
+      const phone=String(contact.phone||'').replace(/\D/g,'');
+      if(!/^\d{10,15}$/.test(phone))continue;
+      const label=String(contact.label||phone);
+      const card=document.createElement('div');card.className='contact-card';
+      const number=document.createElement('strong');number.className='contact-number';number.textContent=label;
+      const actions=document.createElement('div');actions.className='contact-actions';
+      const call=document.createElement('a');call.className='contact-action';call.href=`tel:+${phone}`;call.setAttribute('aria-label',`Llamar al ${label}`);call.dataset.contactPhone=phone;call.innerHTML=callIcon+'Llamar';
+      const whatsapp=document.createElement('a');whatsapp.className='contact-action whatsapp';whatsapp.href=`https://wa.me/${phone}?text=${encodeURIComponent(config.whatsappMessage||'')}`;whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';whatsapp.setAttribute('aria-label',`Enviar WhatsApp al ${label}`);whatsapp.dataset.contactPhone=phone;whatsapp.innerHTML=whatsappIcon+'WhatsApp';
+      actions.append(call,whatsapp);card.append(number,actions);contactOptions.append(card);
+    }
+    const spreads=['Página 01 / 07','Páginas 02–03 / 07','Páginas 04–05 / 07','Más opciones · 06–07 / 07'];
+    const mobileLabels=['Portada',...Array.from({length:7},(_,i)=>`${i>=5?'Más opciones · ':'Página '}${String(i+1).padStart(2,'0')} / 07`)];
+    const mm=window.matchMedia('(max-width:760px)');
+    const desktopBook=document.getElementById('desktopBook'),mobileBook=document.getElementById('mobileBook');
+    const sheets=[...document.querySelectorAll('.sheet')], leaves=[...document.querySelectorAll('.mobile-leaf')];
+    const prev=document.getElementById('prev'),next=document.getElementById('next');
+    const label=document.getElementById('pageLabel'),dots=document.getElementById('dots'),hint=document.getElementById('hintText');
+    const play=document.getElementById('play'),playSvg=document.getElementById('playSvg'),playText=document.getElementById('playText');
+    let mobile=mm.matches,spread=0,page=0,auto=false,autoTimer=null,toastTimer=null;
+    let gest=null; let nextAllowed=0;
+    const isReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const transitionTime=isReduced?50:870;
+    const max=()=>mobile?7:3;
+    const current=()=>mobile?page:spread;
+    function showToast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3000)}
+    function setAuto(v){auto=v;clearInterval(autoTimer);playSvg.innerHTML=auto?'<rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="m9 5 10 7-10 7V5"/>';playText.textContent=auto?'Pausa':'Auto';play.setAttribute('aria-label',auto?'Detener reproducción automática':'Activar reproducción automática');
+      if(auto){autoTimer=setInterval(()=>{const at=current(); if(at>=max())setAt(0,true);else setAt(at+1,true)},4400)} }
+    function render(){
+      sheets.forEach((s,i)=>{s.classList.toggle('flipped',i<spread);s.style.zIndex=i<spread?20+i:10-i;});
+      leaves.forEach((s,i)=>{s.classList.toggle('flipped',i<page);s.style.zIndex=20-i;});
+      label.textContent=mobile?mobileLabels[page]:spreads[spread];
+      prev.disabled=current()===0;next.disabled=current()===max();
+      document.getElementById('downloadBtn').disabled=mobile&&page===0;
+      document.getElementById('morePrompt').hidden=mobile?page!==5:spread!==2;
+      dots.innerHTML=Array.from({length:max()+1},(_,i)=>`<span class="dot ${i===current()?'active':''}"></span>`).join('');
+      hint.textContent=mobile?(page===0?'Toca para abrir el catálogo':'Desliza a la izquierda o toca para pasar de página'):'Haz clic a los lados o desliza para pasar las hojas';
+    }
+    function setAt(n,automatic=false){
+      n=Math.max(0,Math.min(max(),n));const old=current();if(n===old)return;
+      if(!automatic&&auto)setAuto(false);
+      if(Date.now()<nextAllowed&&!automatic)return;
+      nextAllowed=Date.now()+160;
+      const relevant=mobile?leaves:sheets;
+      const turning=n>old?relevant[old]:relevant[n];
+      if(turning){turning.classList.add('turning');setTimeout(()=>turning.classList.remove('turning'),transitionTime)}
+      if(mobile)page=n;else spread=n;
+      render();
+    }
+    function step(d){setAt(current()+d)}
+    function modeChange(){const was=mobile;mobile=mm.matches;if(was===mobile)return;
+      if(mobile){page=[0,2,4,6][spread]}else{spread=Math.floor(page/2)}
+      nextAllowed=0;render();}
+    if(mm.addEventListener)mm.addEventListener('change',modeChange);else mm.addListener(modeChange);
+    prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
+    document.getElementById('moreBtn').addEventListener('click',()=>setAt(mobile?6:3));
+    play.addEventListener('click',()=>setAuto(!auto));
+    document.addEventListener('keydown',(e)=>{
+      if(document.getElementById('contacts').classList.contains('open')){if(e.key==='Escape')closeContacts();return}
+      if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();step(1)}
+      if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1)}
+      if(e.key==='Home'){e.preventDefault();setAt(0)}
+      if(e.key==='End'){e.preventDefault();setAt(max())}
+    });
+    // Gestos táctiles y clic a ambos lados; permite desplazamiento vertical normal.
+    function attachGestures(el){
+      el.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;gest={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,el};});
+      el.addEventListener('pointerup',e=>{if(!gest||gest.el!==el||gest.id!==e.pointerId)return;const dx=e.clientX-gest.x,dy=e.clientY-gest.y;
+        const r=el.getBoundingClientRect(); const x=(gest.x-r.left)/r.width;
+        const delta=performance.now()-gest.t;gest=null;
+        if(Math.abs(dy)>Math.abs(dx)*1.1&&Math.abs(dy)>22)return;
+        if(Math.abs(dx)>35){step(dx<0?1:-1);return;}
+        if(delta>700&&Math.abs(dx)>14){step(dx<0?1:-1);return;}
+        if(x<.26)step(-1);else step(1);
+      });
+      el.addEventListener('pointercancel',()=>{gest=null});
+      el.addEventListener('dragstart',e=>e.preventDefault());
+    }
+    attachGestures(desktopBook);attachGestures(mobileBook);
+    const contactPanel=document.getElementById('contacts');
+    function closeContacts(){contactPanel.classList.remove('open');document.getElementById('contactBtn').focus()}
+    document.getElementById('contactBtn').addEventListener('click',()=>{contactPanel.classList.add('open');document.getElementById('closeContacts').focus()});
+    document.getElementById('closeContacts').addEventListener('click',closeContacts);
+    contactPanel.addEventListener('click',e=>{if(e.target===contactPanel)closeContacts()});
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      const idx=mobile?page-1:[0,2,4,6][spread];if(idx<0)return;const a=document.createElement('a');a.href=originals[idx];a.download='Colacteos_Navidad_pagina_'+String(idx+1).padStart(2,'0')+'.png';document.body.appendChild(a);a.click();a.remove();showToast('Guardando página '+(idx+1)+' de 7');
+    });
+    document.getElementById('shareBtn').addEventListener('click',async()=>{
+      const isLocal=location.protocol==='file:';
+      if(isLocal){showToast('Publica este archivo en un sitio web para compartir su enlace');return}
+      const shareData={title:'Navidad que nos reúne · Colácteos',text:'Conoce nuestro catálogo navideño interactivo.',url:location.href};
+      try {if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);showToast('Enlace del catálogo copiado')}else{showToast('Copia la dirección del navegador para compartir')}}catch(e){if(e.name!=='AbortError')showToast('No se pudo compartir el enlace')}
+    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto)setAuto(false)});
+    // Motivos dorados decorativos (sin impacto en la navegación).
+    const snowCont=document.getElementById('confetti'); const positions=[3,11,18,28,39,51,63,74,85,94];
+    positions.forEach((x,i)=>{let e=document.createElement('span');e.className='snow';e.textContent=i%3===0?'✳':i%3===1?'✦':'❄';e.style.left=x+'%';e.style.fontSize=(i%3*4+9)+'px';e.style.animationDuration=(23+i%5*6)+'s';e.style.animationDelay=(-i*3.4)+'s';snowCont.appendChild(e)});
+    render();
+  })();
+  </script>
+  <script src="music-embedded.js"></script>
+  <script src="music-player.js"></script>
+  <script src="catalog-analytics.js"></script>
+</body>
+</html>

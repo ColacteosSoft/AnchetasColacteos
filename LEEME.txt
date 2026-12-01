@@ -1,0 +1,26 @@
+CATÁLOGO DIGITAL COLÁCTEOS — NAVIDAD
+
+Vista local: abre index.html en Chrome, Edge, Safari o Firefox. El botón de música requiere un clic del visitante. La apertura decorativa «Una Navidad para compartir en familia» con el copo de nieve se conserva antes de las imágenes. Las mesas de trabajo 10, 20, 30, 40 y 50 son las cinco páginas principales; las mesas 60 y 70 son páginas adicionales. Después de la quinta aparece el botón «Continúa y conoce más».
+
+Configuración pública: edita site-config.js para cambiar el orden de las imágenes, los teléfonos, el mensaje de WhatsApp o el destino de métricas de una vista local. No cambies las rutas de index.html para actualizar esos datos.
+
+PUBLICACIÓN EN VERCEL
+
+1. Abre PowerShell en esta carpeta y ejecuta «npx.cmd --yes vercel login»; termina el inicio de sesión en tu navegador.
+2. Ejecuta «npx.cmd --yes vercel link» y selecciona o crea tu proyecto. Si te pregunta por el Framework Preset, elige «Other». La raíz es esta carpeta, que contiene vercel.json.
+3. Crea las variables de Supabase indicadas abajo en el proyecto Vercel antes del despliegue final.
+4. Ejecuta «npx.cmd --yes vercel deploy --prod». La CLI mostrará el enlace público. vercel.json ejecuta «npm run build» y publica únicamente «public».
+5. Los PNG originales mesa-10.png a mesa-70.png se incluyen porque el botón «Guardar página» los descarga. Los JPG mesa-*-web.jpg se usan para la navegación rápida. El orden se define en site-config.js.
+
+ESTADÍSTICAS CON SUPABASE
+
+Vercel sirve el catálogo y recibe los eventos en /api/catalog-event. La función guarda visitas, páginas vistas y clics en una tabla privada de Supabase. Los visitantes nunca reciben la clave secreta. Si no se configuran las variables, la captura queda desactivada y el catálogo sigue funcionando.
+
+1. Crea o selecciona un proyecto Supabase. En su SQL Editor ejecuta supabase/catalog_stats.sql. La tabla activa Row Level Security y no da acceso directo al navegador.
+2. En el proyecto Vercel añade SUPABASE_URL (la URL HTTPS del proyecto, tipo Config) y SUPABASE_SECRET_KEY (una clave sb_secret_... del proyecto, tipo Secret) como variables de entorno de Production. Si también quieres medir visitas de pruebas, añade valores independientes para Preview. No pongas la clave en site-config.js ni en archivos públicos.
+3. Vuelve a desplegar después de guardar las variables. El build habilita /api/catalog-event y la función usa la clave solo en el servidor.
+4. Revisa los registros en Supabase Table Editor o ejecuta las consultas al final de supabase/catalog_stats.sql para contar visitantes, vistas por página y clics de contacto.
+
+La integración anterior con WordPress sigue en wordpress/ como opción heredada, pero no se necesita para Supabase.
+
+La música es un arreglo instrumental sintetizado de «Jingle Bells», sin grabaciones ni muestras de terceros. Puede regenerarse con scripts/generate-music.cjs.

@@ -1,0 +1,21 @@
+PANEL PRIVADO DE MÉTRICAS — CATÁLOGO NAVIDEÑO COLÁCTEOS
+
+Este complemento está preparado localmente. No se ha instalado ni activado en colacteos.com.
+
+Instalación cuando se autorice la publicación:
+1. En WordPress, instalar el ZIP Colacteos-Catalogo-Metricas-WordPress.zip desde Plugins > Añadir plugin > Subir plugin y activarlo.
+2. Crear usuarios de WordPress para estos correos, con la función Suscriptor o superior:
+   - director.mercadeo@colacteos.com
+   - auxiliar.mercadeo@colacteos.com
+   - auxiliar.datosydesarrollo@colacteos.com
+   Cada persona debe iniciar sesión con su cuenta. El complemento no crea contraseñas ni cuentas.
+3. Publicar el catálogo en Vercel siguiendo el LEEME.txt de la carpeta principal. Configurar en Vercel CATALOG_METRICS_UPSTREAM_URL con la URL HTTPS completa de /wp-json/colacteos-catalogo/v1/event de este WordPress y volver a desplegar.
+4. Abrir el panel en /wp-admin/admin.php?page=colacteos-catalogo-metricas. Solo los usuarios con los correos de la lista del complemento lo verán.
+
+El catálogo en Vercel envía eventos a una función de su propio dominio. Esa función los reenvía al WordPress configurado en la variable de entorno. Si no se configura la variable, las métricas permanecen desactivadas.
+
+Métricas: visitas, visitantes únicos aproximados por navegador, sesiones, páginas vistas, aperturas de Contactar, clics en Llamar o WhatsApp por número, descargas y clics en Compartir. Los clics no indican que se completó la llamada o que se envió el mensaje. Los datos comienzan a acumularse solo después de activar el complemento y publicar el catálogo actualizado; no hay datos históricos.
+
+Para autorizar un cuarto correo más adelante, añadirlo en la función ccm_allowed_emails() del archivo PHP y actualizar el complemento.
+
+El sistema no guarda nombres, direcciones de correo ni direcciones IP de los visitantes. Usa identificadores aleatorios en el navegador para estimar visitantes y sesiones. Las direcciones IP se usan de forma temporal, con un hash privado, solo para limitar el envío excesivo de eventos.

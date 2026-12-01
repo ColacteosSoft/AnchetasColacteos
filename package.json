@@ -1,0 +1,8 @@
+{
+  "name": "colacteos-catalogo-navidad",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.cjs"
+  }
+}
