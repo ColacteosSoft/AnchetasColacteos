@@ -6,11 +6,6 @@
   const slider = document.getElementById('musicVolume');
   const percent = document.getElementById('musicPercent');
   const status = document.getElementById('musicStatus');
-  const scriptUrl = document.currentScript && document.currentScript.src;
-  const fileSource = new URL('musica-navidad-original.wav', scriptUrl || document.baseURI).href;
-  const embeddedSource = window.COLACTEOS_EMBEDDED_MUSIC || '';
-  let usingEmbedded = false;
-  audio.src = fileSource;
   const storageKey = 'colacteos_christmas_music_volume';
   let playing = false;
   let starting = false;
@@ -47,16 +42,6 @@
 
   setVolume(volume);
   slider.addEventListener('input', () => setVolume(slider.value));
-  async function startPlayback() {
-    try {
-      await audio.play();
-    } catch (firstError) {
-      if (!embeddedSource || firstError?.name === 'NotAllowedError') throw firstError;
-      usingEmbedded = !usingEmbedded;
-      audio.src = usingEmbedded ? embeddedSource : fileSource;
-      await audio.play();
-    }
-  }
   toggle.addEventListener('click', async () => {
     if (starting) return;
     if (playing) {
@@ -69,12 +54,12 @@
     if (volume === 0) setVolume(lastAudible);
     starting = true;
     try {
-      await startPlayback();
+      await audio.play();
       playing = true;
       status.textContent = 'Música activada';
     } catch (error) {
       playing = false;
-      const reason = error && error.name === 'NotAllowedError' ? 'La vista previa bloqueó la reproducción. Ábrela con Live Server o en Chrome.' : 'No se pudo cargar el audio. Comprueba que music-embedded.js esté junto a index.html.';
+      const reason = error?.name === 'NotAllowedError' ? 'El navegador bloqueó la reproducción de audio.' : 'No se pudo cargar la música.';
       status.textContent = reason;
       const toast = document.getElementById('toast');
       toast.textContent = reason;

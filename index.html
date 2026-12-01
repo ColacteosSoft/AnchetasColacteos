@@ -8,7 +8,6 @@
   <title>Navidad que nos reúne | Colácteos</title>
   <style>
   @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Book.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap;}
-  @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Book-Italic.otf") format("opentype");font-style:italic;font-weight:400;font-display:swap;}
   @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Bold.otf") format("opentype");font-style:normal;font-weight:700;font-display:swap;}
   @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Bold-Italic.otf") format("opentype");font-style:italic;font-weight:700;font-display:swap;}
   @font-face {font-family:"Graviola Soft";src:url("Graviola-Soft-Black.otf") format("opentype");font-style:normal;font-weight:900;font-display:swap;}
@@ -260,11 +259,13 @@
     <span class="sr-only" id="musicStatus" role="status"></span>
   </aside>
   <script src="site-config.js"></script>
+  <script src="catalog-analytics.js"></script>
   <script>
   (() => {
     'use strict';
     const config=window.COLACTEOS_CATALOG_CONFIG;
     if(!config||!Array.isArray(config.pages)||config.pages.length!==7)throw new Error('Configura las siete páginas en site-config.js');
+    const analytics=window.COLACTEOS_CATALOG_ANALYTICS;
     const assets=config.pages.map(item=>item.image);
     const originals=config.pages.map(item=>item.download);
     document.querySelectorAll('img[data-asset]').forEach(img=>{img.src=assets[Number(img.dataset.asset)]});
@@ -278,11 +279,14 @@
       const card=document.createElement('div');card.className='contact-card';
       const number=document.createElement('strong');number.className='contact-number';number.textContent=label;
       const actions=document.createElement('div');actions.className='contact-actions';
-      const call=document.createElement('a');call.className='contact-action';call.href=`tel:+${phone}`;call.setAttribute('aria-label',`Llamar al ${label}`);call.dataset.contactPhone=phone;call.innerHTML=callIcon+'Llamar';
-      const whatsapp=document.createElement('a');whatsapp.className='contact-action whatsapp';whatsapp.href=`https://wa.me/${phone}?text=${encodeURIComponent(config.whatsappMessage||'')}`;whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';whatsapp.setAttribute('aria-label',`Enviar WhatsApp al ${label}`);whatsapp.dataset.contactPhone=phone;whatsapp.innerHTML=whatsappIcon+'WhatsApp';
+      const call=document.createElement('a');call.className='contact-action';call.href=`tel:+${phone}`;call.setAttribute('aria-label',`Llamar al ${label}`);call.innerHTML=callIcon+'Llamar';
+      const whatsapp=document.createElement('a');whatsapp.className='contact-action whatsapp';whatsapp.href=`https://wa.me/${phone}?text=${encodeURIComponent(config.whatsappMessage||'')}`;whatsapp.target='_blank';whatsapp.rel='noopener noreferrer';whatsapp.setAttribute('aria-label',`Enviar WhatsApp al ${label}`);whatsapp.innerHTML=whatsappIcon+'WhatsApp';
+      call.addEventListener('click',()=>analytics?.track('call_click',0,phone));
+      whatsapp.addEventListener('click',()=>analytics?.track('whatsapp_click',0,phone));
       actions.append(call,whatsapp);card.append(number,actions);contactOptions.append(card);
     }
     const spreads=['Página 01 / 07','Páginas 02–03 / 07','Páginas 04–05 / 07','Más opciones · 06–07 / 07'];
+    const spreadPages=[[1],[2,3],[4,5],[6,7]];
     const mobileLabels=['Portada',...Array.from({length:7},(_,i)=>`${i>=5?'Más opciones · ':'Página '}${String(i+1).padStart(2,'0')} / 07`)];
     const mm=window.matchMedia('(max-width:760px)');
     const desktopBook=document.getElementById('desktopBook'),mobileBook=document.getElementById('mobileBook');
@@ -296,6 +300,7 @@
     const transitionTime=isReduced?50:870;
     const max=()=>mobile?7:3;
     const current=()=>mobile?page:spread;
+    const visiblePages=()=>mobile?(page?[page]:[]):spreadPages[spread];
     function showToast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3000)}
     function setAuto(v){auto=v;clearInterval(autoTimer);playSvg.innerHTML=auto?'<rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="m9 5 10 7-10 7V5"/>';playText.textContent=auto?'Pausa':'Auto';play.setAttribute('aria-label',auto?'Detener reproducción automática':'Activar reproducción automática');
       if(auto){autoTimer=setInterval(()=>{const at=current(); if(at>=max())setAt(0,true);else setAt(at+1,true)},4400)} }
@@ -308,6 +313,7 @@
       document.getElementById('morePrompt').hidden=mobile?page!==5:spread!==2;
       dots.innerHTML=Array.from({length:max()+1},(_,i)=>`<span class="dot ${i===current()?'active':''}"></span>`).join('');
       hint.textContent=mobile?(page===0?'Toca para abrir el catálogo':'Desliza a la izquierda o toca para pasar de página'):'Haz clic a los lados o desliza para pasar las hojas';
+      analytics?.showPages(visiblePages());
     }
     function setAt(n,automatic=false){
       n=Math.max(0,Math.min(max(),n));const old=current();if(n===old)return;
@@ -352,27 +358,35 @@
     attachGestures(desktopBook);attachGestures(mobileBook);
     const contactPanel=document.getElementById('contacts');
     function closeContacts(){contactPanel.classList.remove('open');document.getElementById('contactBtn').focus()}
-    document.getElementById('contactBtn').addEventListener('click',()=>{contactPanel.classList.add('open');document.getElementById('closeContacts').focus()});
+    document.getElementById('contactBtn').addEventListener('click',()=>{
+      if(!contactPanel.classList.contains('open'))analytics?.track('contact_open');
+      contactPanel.classList.add('open');document.getElementById('closeContacts').focus();
+    });
     document.getElementById('closeContacts').addEventListener('click',closeContacts);
     contactPanel.addEventListener('click',e=>{if(e.target===contactPanel)closeContacts()});
     document.getElementById('downloadBtn').addEventListener('click',()=>{
-      const idx=mobile?page-1:[0,2,4,6][spread];if(idx<0)return;const a=document.createElement('a');a.href=originals[idx];a.download='Colacteos_Navidad_pagina_'+String(idx+1).padStart(2,'0')+'.png';document.body.appendChild(a);a.click();a.remove();showToast('Guardando página '+(idx+1)+' de 7');
+      const downloadPage=mobile?page:spreadPages[spread].at(-1);
+      if(!downloadPage)return;
+      analytics?.track('download_click',downloadPage);
+      const a=document.createElement('a');a.href=originals[downloadPage-1];a.download='Colacteos_Navidad_pagina_'+String(downloadPage).padStart(2,'0')+'.png';document.body.appendChild(a);a.click();a.remove();showToast('Guardando página '+downloadPage+' de 7');
     });
     document.getElementById('shareBtn').addEventListener('click',async()=>{
       const isLocal=location.protocol==='file:';
       if(isLocal){showToast('Publica este archivo en un sitio web para compartir su enlace');return}
+      analytics?.track('share_click');
       const shareData={title:'Navidad que nos reúne · Colácteos',text:'Conoce nuestro catálogo navideño interactivo.',url:location.href};
       try {if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);showToast('Enlace del catálogo copiado')}else{showToast('Copia la dirección del navegador para compartir')}}catch(e){if(e.name!=='AbortError')showToast('No se pudo compartir el enlace')}
     });
-    document.addEventListener('visibilitychange',()=>{if(document.hidden&&auto)setAuto(false)});
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden&&auto)setAuto(false);
+      analytics?.showPages(visiblePages());
+    });
     // Motivos dorados decorativos (sin impacto en la navegación).
     const snowCont=document.getElementById('confetti'); const positions=[3,11,18,28,39,51,63,74,85,94];
     positions.forEach((x,i)=>{let e=document.createElement('span');e.className='snow';e.textContent=i%3===0?'✳':i%3===1?'✦':'❄';e.style.left=x+'%';e.style.fontSize=(i%3*4+9)+'px';e.style.animationDuration=(23+i%5*6)+'s';e.style.animationDelay=(-i*3.4)+'s';snowCont.appendChild(e)});
     render();
   })();
   </script>
-  <script src="music-embedded.js"></script>
   <script src="music-player.js"></script>
-  <script src="catalog-analytics.js"></script>
 </body>
 </html>

@@ -15,6 +15,4 @@ window.COLACTEOS_CATALOG_CONFIG = {
     { label: '315 387 3111', phone: '573153873111' },
   ],
   whatsappMessage: 'Hola, quisiera información sobre las anchetas navideñas de Colácteos.',
-  // Se activa al configurar un servicio de métricas. Vercel no ejecuta el complemento PHP de WordPress.
-  metricsEndpoint: '',
 };

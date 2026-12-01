@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { buildSync } = require('esbuild');
 
 const root = path.resolve(__dirname, '..');
 const output = path.resolve(root, 'public');
@@ -15,34 +16,44 @@ if (!config || !Array.isArray(config.pages) || config.pages.length !== 7 || !Arr
   throw new Error('site-config.js requires seven pages and a contacts list');
 }
 
-const upstream = process.env.CATALOG_METRICS_UPSTREAM_URL || '';
-if (upstream && new URL(upstream).protocol !== 'https:') {
-  throw new Error('CATALOG_METRICS_UPSTREAM_URL must be HTTPS');
+const supabaseUrl = process.env.SUPABASE_URL?.trim();
+const anonKey = process.env.SUPABASE_ANON_KEY?.trim();
+if (process.env.VERCEL || supabaseUrl || anonKey) {
+  if (!supabaseUrl || !anonKey) {
+    throw new Error('Configura SUPABASE_URL y SUPABASE_ANON_KEY en Vercel.');
+  }
+  const url = URL.parse(supabaseUrl);
+  if (!url || url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
+    throw new Error('SUPABASE_URL debe ser la URL HTTPS del proyecto Supabase.');
+  }
+  let role;
+  if (/^[\w-]+\.[\w-]+\.[\w-]+$/.test(anonKey)) {
+    try {
+      role = JSON.parse(Buffer.from(anonKey.split('.')[1], 'base64url').toString('utf8')).role;
+    } catch (_) {}
+  }
+  if (role !== 'anon') {
+    throw new Error('SUPABASE_ANON_KEY debe ser la clave pública anon de Supabase.');
+  }
+  config.supabase = { url: url.origin, anonKey };
 }
-const supabaseUrl = process.env.SUPABASE_URL || '';
-const supabaseKey = process.env.SUPABASE_SECRET_KEY || '';
-if (Boolean(supabaseUrl) !== Boolean(supabaseKey)) {
-  throw new Error('SUPABASE_URL and SUPABASE_SECRET_KEY must both be set');
-}
-if (supabaseUrl && new URL(supabaseUrl).protocol !== 'https:') {
-  throw new Error('SUPABASE_URL must be HTTPS');
-}
-config.metricsEndpoint = (supabaseUrl || upstream) ? '/api/catalog-event' : '';
 
-const required = [
-  'index.html', 'catalog-analytics.js', 'music-player.js', 'music-embedded.js',
+const files = [
+  'index.html', 'admin.html', 'admin.css', 'catalog-analytics.js', 'music-player.js',
   'musica-navidad-original.wav', 'logo-colacteos.png',
+  'Graviola-Soft-Book.otf', 'Graviola-Soft-Bold.otf',
+  'Graviola-Soft-Bold-Italic.otf', 'Graviola-Soft-Black.otf',
   ...config.pages.flatMap(page => [page.image, page.download]),
 ];
-const files = new Set([...required, ...fs.readdirSync(root).filter(name => /\.(?:otf|woff2?)$/i.test(name))]);
 for (const file of files) {
   if (!/^[\w.-]+$/.test(file) || !fs.statSync(path.join(root, file)).isFile()) {
     throw new Error(`Invalid or missing asset: ${file}`);
   }
 }
 fs.mkdirSync(output, { recursive: true });
+const outputFiles = new Set([...files, 'site-config.js', 'admin.js']);
 for (const existing of fs.readdirSync(output)) {
-  if (!files.has(existing) && existing !== 'site-config.js') {
+  if (!outputFiles.has(existing)) {
     const target = path.join(output, existing);
     if (!fs.statSync(target).isFile()) throw new Error(`Unexpected directory in public: ${existing}`);
     fs.unlinkSync(target);
@@ -50,4 +61,12 @@ for (const existing of fs.readdirSync(output)) {
 }
 for (const file of files) fs.copyFileSync(path.join(root, file), path.join(output, file));
 fs.writeFileSync(path.join(output, 'site-config.js'), `window.COLACTEOS_CATALOG_CONFIG = ${JSON.stringify(config)};\n`);
-console.log(`Prepared ${files.size + 1} public files for Vercel${supabaseUrl ? ' with Supabase metrics' : upstream ? ' with legacy metrics' : ''}.`);
+buildSync({
+  entryPoints: [path.join(root, 'admin.js')],
+  outfile: path.join(output, 'admin.js'),
+  bundle: true,
+  minify: true,
+  format: 'esm',
+  target: 'es2022',
+});
+console.log(`Compilación lista para Vercel (${outputFiles.size} archivos públicos).`);
