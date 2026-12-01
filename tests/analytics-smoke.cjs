@@ -10,7 +10,7 @@ function storage() {
   return { getItem: id => data.get(id), setItem: (id, value) => data.set(id, value) };
 }
 
-function openCatalog(localStorage = storage(), sessionStorage = storage()) {
+function openCatalog(localStorage = storage(), sessionStorage = storage(), search = '') {
   const calls = [];
   const timers = [];
   let nextId = 0;
@@ -22,7 +22,8 @@ function openCatalog(localStorage = storage(), sessionStorage = storage()) {
   const document = { hidden: false };
   const context = {
     URL,
-    location: { protocol: 'https:' },
+    URLSearchParams,
+    location: { protocol: 'https:', search },
     window,
     document,
     crypto: { randomUUID: () => `example-id-${++nextId}` },
@@ -34,7 +35,7 @@ function openCatalog(localStorage = storage(), sessionStorage = storage()) {
       assert.equal(options.headers.Authorization, `Bearer ${key}`);
       assert.equal(options.headers.Prefer, 'return=minimal');
       calls.push(JSON.parse(options.body));
-      return Promise.resolve({ status: context.responseStatus });
+      return Promise.resolve({ status: context.responseStatus, json: async () => context.responseError });
     },
     responseStatus: 201,
   };
@@ -72,7 +73,7 @@ test('mantiene los identificadores de visita y sesión al recargar y reintenta c
   const reload = openCatalog(local, session);
   reload.context.responseStatus = 503;
   reload.track('whatsapp_click', 0, '573177816234');
-  await Promise.resolve();
+  await new Promise(setImmediate);
   assert.equal(reload.timers.length, 1);
   reload.context.responseStatus = 201;
   reload.timers[0]();
@@ -83,4 +84,38 @@ test('mantiene los identificadores de visita y sesión al recargar y reintenta c
     visitor, session: sessionId, page: 0, target: '573177816234',
   });
   assert.deepEqual(reload.calls[1], reload.calls[0]);
+});
+
+test('atribuye visitas y acciones a las etiquetas válidas del enlace', () => {
+  const search = '?utm_source=%20whatsapp%20&utm_medium=mensaje&utm_campaign=Navidad&'
+    + 'utm_content=creativo%001&utm_term=' + 'á'.repeat(121) + '&other_param=1';
+  const { showPages, track, calls } = openCatalog(storage(), storage(), search);
+  showPages([1]);
+  track('whatsapp_click', 0, '573177816234');
+
+  const expected = {
+    utm_source: 'whatsapp', utm_medium: 'mensaje', utm_campaign: 'Navidad',
+    utm_content: 'creativo1', utm_term: 'á'.repeat(120),
+  };
+  assert.deepEqual(calls.map(({ event_id, event, visitor, session, page, target, ...utm }) => utm), [
+    expected, expected, expected,
+  ]);
+});
+
+test('conserva las métricas generales si Supabase aún usa el esquema anterior', async () => {
+  const { track, calls, context } = openCatalog(storage(), storage(), '?utm_source=facebook');
+  context.responseStatus = 400;
+  context.responseError = {
+    code: 'PGRST204',
+    message: "Could not find the 'utm_source' column of 'catalog_events' in the schema cache",
+  };
+  track('view');
+  await new Promise(setImmediate);
+  assert.equal(calls.length, 2);
+  const { utm_source, ...originalEvent } = calls[0];
+  assert.equal(utm_source, 'facebook');
+  assert.deepEqual(calls[1], originalEvent);
+  context.responseStatus = 201;
+  track('page_view', 1);
+  assert.equal('utm_source' in calls[2], false);
 });

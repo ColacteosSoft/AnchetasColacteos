@@ -374,8 +374,12 @@
       const isLocal=location.protocol==='file:';
       if(isLocal){showToast('Publica este archivo en un sitio web para compartir su enlace');return}
       analytics?.track('share_click');
-      const shareData={title:'Navidad que nos reúne · Colácteos',text:'Conoce nuestro catálogo navideño interactivo.',url:location.href};
-      try {if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);showToast('Enlace del catálogo copiado')}else{showToast('Copia la dirección del navegador para compartir')}}catch(e){if(e.name!=='AbortError')showToast('No se pudo compartir el enlace')}
+      const shareUrl=new URL(location.href);
+      for(const name of [...shareUrl.searchParams.keys()]){
+        if(name.startsWith('utm_'))shareUrl.searchParams.delete(name);
+      }
+      const shareData={title:'Navidad que nos reúne · Colácteos',text:'Conoce nuestro catálogo navideño interactivo.',url:shareUrl.href};
+      try {if(navigator.share){await navigator.share(shareData)}else if(navigator.clipboard){await navigator.clipboard.writeText(shareUrl.href);showToast('Enlace del catálogo copiado')}else{showToast('Copia la dirección del navegador para compartir')}}catch(e){if(e.name!=='AbortError')showToast('No se pudo compartir el enlace')}
     });
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden&&auto)setAuto(false);

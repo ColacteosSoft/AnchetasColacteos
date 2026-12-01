@@ -15,6 +15,13 @@ create table if not exists public.catalog_events (
 );
 
 alter table public.catalog_events add column if not exists event_id text;
+alter table public.catalog_events
+  add column if not exists utm_source varchar(120),
+  add column if not exists utm_medium varchar(120),
+  add column if not exists utm_campaign varchar(120),
+  add column if not exists utm_content varchar(120),
+  add column if not exists utm_term varchar(120);
+
 create unique index if not exists catalog_events_event_id_uidx
   on public.catalog_events (event_id);
 
@@ -50,8 +57,12 @@ create policy catalog_admins_read_self on public.catalog_admins
 
 alter table public.catalog_events enable row level security;
 revoke all on public.catalog_events from public, anon, authenticated;
-grant insert (event_id, event, visitor, session, page, target) on public.catalog_events to anon;
-grant select (occurred_at, event, visitor, session, page, target) on public.catalog_events to authenticated;
+grant insert (event_id, event, visitor, session, page, target,
+              utm_source, utm_medium, utm_campaign, utm_content, utm_term)
+  on public.catalog_events to anon;
+grant select (occurred_at, event, visitor, session, page, target,
+              utm_source, utm_medium, utm_campaign, utm_content, utm_term)
+  on public.catalog_events to authenticated;
 
 drop policy if exists catalog_events_insert on public.catalog_events;
 create policy catalog_events_insert on public.catalog_events
@@ -81,6 +92,7 @@ begin
   return (
     with period as materialized (
       select event, visitor, session, page, target,
+             utm_source, utm_medium, utm_campaign, utm_content, utm_term,
              (occurred_at at time zone 'America/Bogota')::date as day
       from public.catalog_events
       where occurred_at >= (p_from::timestamp at time zone 'America/Bogota')
@@ -130,12 +142,26 @@ begin
              count(*) filter (where event = 'whatsapp_click') as whatsapp
       from period where event in ('call_click', 'whatsapp_click') and target <> ''
       group by target
+    ),
+    campaigns as (
+      select utm_campaign, utm_source, utm_medium, utm_content, utm_term,
+             count(*) filter (where event = 'view') as visits,
+             count(*) filter (where event = 'call_click') as calls,
+             count(*) filter (where event = 'whatsapp_click') as whatsapp,
+             count(*) filter (where event = 'download_click') as downloads
+      from period
+      where event in ('view', 'call_click', 'whatsapp_click', 'download_click')
+      group by utm_campaign, utm_source, utm_medium, utm_content, utm_term
     )
     select jsonb_build_object(
       'totals', (select to_jsonb(totals) from totals),
       'daily', (select jsonb_agg(daily order by day) from daily),
       'pages', (select jsonb_agg(pages order by page) from pages),
-      'contacts', coalesce((select jsonb_agg(contacts order by target) from contacts), '[]'::jsonb)
+      'contacts', coalesce((select jsonb_agg(contacts order by target) from contacts), '[]'::jsonb),
+      'campaigns', coalesce((
+        select jsonb_agg(campaigns order by visits desc, utm_campaign, utm_source, utm_medium, utm_content, utm_term)
+        from campaigns
+      ), '[]'::jsonb)
     )
   );
 end;
@@ -143,5 +169,7 @@ $$;
 
 revoke all on function public.catalog_metrics(date, date) from public, anon, authenticated;
 grant execute on function public.catalog_metrics(date, date) to authenticated;
+
+notify pgrst, 'reload schema';
 
 commit;

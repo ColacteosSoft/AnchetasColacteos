@@ -46,19 +46,43 @@ function start() {
   let requestId = 0;
 
   function table(id, rows) {
-    byId(id).replaceChildren(...rows.map(([label, ...values]) => {
+    const fragment = document.createDocumentFragment();
+    for (const [label, ...values] of rows) {
       const row = document.createElement('tr');
       const heading = document.createElement('th');
       heading.scope = 'row';
       heading.textContent = label;
       row.append(heading);
-      for (const value of values) row.insertCell().textContent = number.format(value);
-      return row;
-    }));
+      for (const value of values) {
+        row.insertCell().textContent = typeof value === 'number' ? number.format(value) : value;
+      }
+      fragment.append(row);
+    }
+    byId(id).replaceChildren(fragment);
+  }
+
+  function renderCampaigns(campaigns) {
+    const message = byId('campaigns-message');
+    const rows = (campaigns ?? []).map(campaign => {
+      const { utm_campaign, utm_source, utm_medium, utm_content, utm_term } = campaign;
+      const hasTag = utm_campaign || utm_source || utm_medium || utm_content || utm_term;
+      return [
+        hasTag ? utm_campaign || '—' : 'Sin UTM',
+        utm_source || '—', utm_medium || '—', utm_content || '—', utm_term || '—',
+        campaign.visits, campaign.calls, campaign.whatsapp, campaign.downloads,
+      ];
+    });
+    table('campaigns', rows);
+    byId('campaigns-table').hidden = rows.length === 0;
+    message.hidden = rows.length > 0;
+    message.textContent = campaigns
+      ? 'Sin actividad de campañas en el periodo.'
+      : 'Aplica la actualización SQL en Supabase para activar este informe.';
   }
 
   function render(data) {
     for (const field of totals) field.textContent = number.format(data.totals[field.id]);
+    renderCampaigns(data.campaigns);
     table('daily', data.daily.map(day => [
       shortDate.format(new Date(day.day)), day.visits, day.page_views, day.calls, day.whatsapp,
     ]));
@@ -104,7 +128,7 @@ function start() {
     requestId++;
     dashboard.hidden = report.hidden = true;
     for (const field of totals) field.textContent = '';
-    for (const id of ['daily', 'pages', 'contacts']) byId(id).replaceChildren();
+    for (const id of ['campaigns', 'daily', 'pages', 'contacts']) byId(id).replaceChildren();
     byId('account-email').textContent = session?.user.email ?? '';
     account.hidden = !userId;
     login.hidden = Boolean(userId);

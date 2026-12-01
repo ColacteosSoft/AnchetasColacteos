@@ -25,8 +25,17 @@
   const visitor = savedId('localStorage', 'colacteos_catalog_visitor');
   const session = savedId('sessionStorage', 'colacteos_catalog_session');
 
-  function track(event, page = 0, target = '') {
-    const request = {
+  const query = new URLSearchParams(location.search);
+  const campaign = {};
+  for (const field of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    const value = query.get(field)?.replace(/\p{Cc}/gu, '').trim();
+    if (value) campaign[field] = Array.from(value).slice(0, 120).join('');
+  }
+  let sendCampaign = Object.keys(campaign).length > 0;
+
+  async function submit(data) {
+    const tagged = sendCampaign;
+    const response = await fetch(endpoint, {
       method: 'POST',
       credentials: 'omit',
       keepalive: true,
@@ -36,14 +45,26 @@
         'Content-Type': 'application/json',
         Prefer: 'return=minimal',
       },
-      body: JSON.stringify({ event_id: createId(), event, visitor, session, page, target }),
-    };
-    fetch(endpoint, request).then(
+      body: JSON.stringify(tagged ? { ...data, ...campaign } : data),
+    });
+    if (tagged && response.status === 400) {
+      const error = await response.json().catch(() => null);
+      if (error?.code === 'PGRST204' && /'utm_/.test(error.message)) {
+        sendCampaign = false;
+        return submit(data);
+      }
+    }
+    return response;
+  }
+
+  function track(event, page = 0, target = '') {
+    const data = { event_id: createId(), event, visitor, session, page, target };
+    submit(data).then(
       response => { if (response.status >= 500) retry(); },
       retry,
     );
     function retry() {
-      setTimeout(() => fetch(endpoint, request).catch(() => {}), 750);
+      setTimeout(() => submit(data).catch(() => {}), 750);
     }
   }
 
