@@ -6,8 +6,6 @@ window.COLACTEOS_CATALOG_CONFIG = {
     { image: 'mesa-30-web.jpg', download: 'mesa-30.png' },
     { image: 'mesa-40-web.jpg', download: 'mesa-40.png' },
     { image: 'mesa-50-web.jpg', download: 'mesa-50.png' },
-    { image: 'mesa-60-web.jpg', download: 'mesa-60.png' },
-    { image: 'mesa-70-web.jpg', download: 'mesa-70.png' },
   ],
   contacts: [
     { label: '317 781 6234', phone: '573177816234' },

@@ -111,11 +111,6 @@
   .small-action.primary {background:#f6c86c;color:#20243d;border-color:#f8db97;font-weight:700;}
   .small-action.primary:hover {background:#ffe2a2;}
   .small-action:disabled {opacity:.4;cursor:not-allowed;}
-  .more-prompt {display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:100%;padding:9px 13px;border:1px solid #f3ca79a6;border-radius:15px;background:linear-gradient(110deg,#8e1d36,#b62d45 55%,#83213b);box-shadow:0 8px 24px #0006;text-align:center;color:#fff8e9;}
-  .more-prompt[hidden] {display:none;}
-  .more-prompt span {font-size:12px;font-weight:700;}
-  .more-prompt button {border:0;border-radius:99px;padding:9px 15px;background:#ffe19a;color:#17274f;font-size:13px;font-weight:900;box-shadow:0 3px 0 #ae7832;transition:transform .18s;}
-  .more-prompt button:hover {transform:translateX(4px);}
   footer {max-width:1000px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;color:#d8d3cf7c;font-size:10px;letter-spacing:.03em;text-align:center;}
   footer b {color:#ecd08a;font-weight:700;}
   .contacts { position:fixed;inset:0;z-index:200;background:#030a1ebb;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;backdrop-filter:blur(9px); }
@@ -193,40 +188,36 @@
     <section class="frame" aria-label="Catálogo digital de Navidad de Colácteos">
       <p class="section-title">Explora nuestra colección</p>
       <div class="desk-wrap">
-        <div class="desktop-book" id="desktopBook" aria-label="Catálogo de siete páginas con efecto de libro">
+        <div class="desktop-book" id="desktopBook" aria-label="Catálogo de cinco páginas con efecto de libro">
           <div class="book-board"></div>
           <div class="page-floor left"><div class="inside"><span class="intro-snowflake" aria-hidden="true">❄</span><span class="intro-rule" aria-hidden="true"></span><strong>Una Navidad para <em>compartir en familia</em></strong></div></div>
           <div class="page-floor right"></div>
           <div class="sheet" data-sheet="0"><div class="face front"><img src="" data-asset="0" alt="Página 1 del catálogo navideño" draggable="false"></div><div class="face back"><img src="" data-asset="1" alt="Página 2 del catálogo navideño" draggable="false"></div></div>
           <div class="sheet" data-sheet="1"><div class="face front"><img src="" data-asset="2" alt="Página 3 del catálogo navideño" draggable="false"></div><div class="face back"><img src="" data-asset="3" alt="Página 4 del catálogo navideño" draggable="false"></div></div>
-          <div class="sheet" data-sheet="2"><div class="face front"><img src="" data-asset="4" alt="Página 5 del catálogo navideño" draggable="false"></div><div class="face back"><img src="" data-asset="5" alt="Página adicional 6" draggable="false"></div></div>
-          <div class="sheet" data-sheet="3"><div class="face front"><img src="" data-asset="6" alt="Página adicional 7" draggable="false"></div><div class="face back"></div></div>
+          <div class="sheet" data-sheet="2"><div class="face front"><img src="" data-asset="4" alt="Página 5 del catálogo navideño" draggable="false"></div><div class="face back"></div></div>
           <div class="book-seam"></div><div class="book-edge"></div>
           <div class="navzone left"><span>❮</span></div><div class="navzone right"><span>❯</span></div>
         </div>
       </div>
       <div class="mobile-shell">
-        <div class="mobile-book" id="mobileBook" aria-label="Catálogo de siete páginas con efecto de volteo">
+        <div class="mobile-book" id="mobileBook" aria-label="Catálogo de cinco páginas con efecto de volteo">
           <div class="mobile-leaf" data-page="0"><div class="mobile-face"><div class="inside"><span class="intro-snowflake" aria-hidden="true">❄</span><span class="intro-rule" aria-hidden="true"></span><strong>Una Navidad para <em>compartir en familia</em></strong></div></div><div class="mobile-face mobile-back"></div></div>
           <div class="mobile-leaf" data-page="1"><div class="mobile-face"><img src="" data-asset="0" alt="Página 1 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
           <div class="mobile-leaf" data-page="2"><div class="mobile-face"><img src="" data-asset="1" alt="Página 2 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
           <div class="mobile-leaf" data-page="3"><div class="mobile-face"><img src="" data-asset="2" alt="Página 3 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
           <div class="mobile-leaf" data-page="4"><div class="mobile-face"><img src="" data-asset="3" alt="Página 4 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
           <div class="mobile-leaf" data-page="5"><div class="mobile-face"><img src="" data-asset="4" alt="Página 5 del catálogo navideño" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
-          <div class="mobile-leaf" data-page="6"><div class="mobile-face"><img src="" data-asset="5" alt="Página adicional 6" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
-          <div class="mobile-leaf" data-page="7"><div class="mobile-face"><img src="" data-asset="6" alt="Página adicional 7" draggable="false"></div><div class="mobile-face mobile-back"></div></div>
           <div class="navzone left"><span>❮</span></div><div class="navzone right"><span>❯</span></div>
         </div>
       </div>
       <div class="viewer-footer">
-        <div class="more-prompt" id="morePrompt" hidden><span>La colección principal termina aquí. ¡Hay más para celebrar!</span><button type="button" id="moreBtn">Continúa y conoce más <span aria-hidden="true">→</span></button></div>
         <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8.5V5.7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-7"/><path d="m12 11-4 4m0 0-4-4m4 4V5"/></svg><span id="hintText">Haz clic en el borde o desliza para pasar las hojas</span></p>
         <div class="controlbar">
           <div class="group">
             <button class="icon-btn" id="prev" aria-label="Página anterior" title="Anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
             <button class="icon-btn" id="next" aria-label="Página siguiente" title="Siguiente"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
           </div>
-          <div class="counter" aria-live="polite"><strong id="pageLabel">Página 01 / 07</strong><div class="dots" id="dots"></div></div>
+          <div class="counter" aria-live="polite"><strong id="pageLabel">Página 01 / 05</strong><div class="dots" id="dots"></div></div>
           <div class="group">
             <button class="icon-btn" id="play" title="Reproducción automática" aria-label="Activar reproducción automática"><svg viewBox="0 0 24 24" id="playSvg"><path d="m9 5 10 7-10 7V5"/></svg><span class="button-copy" id="playText">Auto</span></button>
           </div>
@@ -238,7 +229,7 @@
         </div>
       </div>
     </section>
-    <footer><span>Catálogo visual Colácteos</span><span>·</span><b>5 páginas principales + 2 adicionales</b><span>·</span><span>Desliza, explora y comparte</span></footer>
+    <footer><span>Catálogo visual Colácteos</span><span>·</span><b>5 páginas</b><span>·</span><span>Desliza, explora y comparte</span></footer>
   </main>
   <div class="contacts" id="contacts" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
     <div class="dialog">
@@ -264,7 +255,7 @@
   (() => {
     'use strict';
     const config=window.COLACTEOS_CATALOG_CONFIG;
-    if(!config||!Array.isArray(config.pages)||config.pages.length!==7)throw new Error('Configura las siete páginas en site-config.js');
+    if(!config||!Array.isArray(config.pages)||config.pages.length!==5)throw new Error('Configura las cinco páginas en site-config.js');
     const analytics=window.COLACTEOS_CATALOG_ANALYTICS;
     const assets=config.pages.map(item=>item.image);
     const originals=config.pages.map(item=>item.download);
@@ -285,9 +276,9 @@
       whatsapp.addEventListener('click',()=>analytics?.track('whatsapp_click',0,phone));
       actions.append(call,whatsapp);card.append(number,actions);contactOptions.append(card);
     }
-    const spreads=['Página 01 / 07','Páginas 02–03 / 07','Páginas 04–05 / 07','Más opciones · 06–07 / 07'];
-    const spreadPages=[[1],[2,3],[4,5],[6,7]];
-    const mobileLabels=['Portada',...Array.from({length:7},(_,i)=>`${i>=5?'Más opciones · ':'Página '}${String(i+1).padStart(2,'0')} / 07`)];
+    const spreads=['Página 01 / 05','Páginas 02–03 / 05','Páginas 04–05 / 05'];
+    const spreadPages=[[1],[2,3],[4,5]];
+    const mobileLabels=['Portada',...Array.from({length:5},(_,i)=>`Página ${String(i+1).padStart(2,'0')} / 05`)];
     const mm=window.matchMedia('(max-width:760px)');
     const desktopBook=document.getElementById('desktopBook'),mobileBook=document.getElementById('mobileBook');
     const sheets=[...document.querySelectorAll('.sheet')], leaves=[...document.querySelectorAll('.mobile-leaf')];
@@ -298,7 +289,7 @@
     let gest=null; let nextAllowed=0;
     const isReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const transitionTime=isReduced?50:870;
-    const max=()=>mobile?7:3;
+    const max=()=>mobile?5:2;
     const current=()=>mobile?page:spread;
     const visiblePages=()=>mobile?(page?[page]:[]):spreadPages[spread];
     function showToast(msg){let el=document.getElementById('toast');el.textContent=msg;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3000)}
@@ -310,7 +301,6 @@
       label.textContent=mobile?mobileLabels[page]:spreads[spread];
       prev.disabled=current()===0;next.disabled=current()===max();
       document.getElementById('downloadBtn').disabled=mobile&&page===0;
-      document.getElementById('morePrompt').hidden=mobile?page!==5:spread!==2;
       dots.innerHTML=Array.from({length:max()+1},(_,i)=>`<span class="dot ${i===current()?'active':''}"></span>`).join('');
       hint.textContent=mobile?(page===0?'Toca para abrir el catálogo':'Desliza a la izquierda o toca para pasar de página'):'Haz clic a los lados o desliza para pasar las hojas';
       analytics?.showPages(visiblePages());
@@ -328,11 +318,10 @@
     }
     function step(d){setAt(current()+d)}
     function modeChange(){const was=mobile;mobile=mm.matches;if(was===mobile)return;
-      if(mobile){page=[0,2,4,6][spread]}else{spread=Math.floor(page/2)}
+      if(mobile){page=[0,2,4][spread]}else{spread=Math.floor(page/2)}
       nextAllowed=0;render();}
     if(mm.addEventListener)mm.addEventListener('change',modeChange);else mm.addListener(modeChange);
     prev.addEventListener('click',()=>step(-1));next.addEventListener('click',()=>step(1));
-    document.getElementById('moreBtn').addEventListener('click',()=>setAt(mobile?6:3));
     play.addEventListener('click',()=>setAuto(!auto));
     document.addEventListener('keydown',(e)=>{
       if(document.getElementById('contacts').classList.contains('open')){if(e.key==='Escape')closeContacts();return}
@@ -368,7 +357,7 @@
       const downloadPage=mobile?page:spreadPages[spread].at(-1);
       if(!downloadPage)return;
       analytics?.track('download_click',downloadPage);
-      const a=document.createElement('a');a.href=originals[downloadPage-1];a.download='Colacteos_Navidad_pagina_'+String(downloadPage).padStart(2,'0')+'.png';document.body.appendChild(a);a.click();a.remove();showToast('Guardando página '+downloadPage+' de 7');
+      const a=document.createElement('a');a.href=originals[downloadPage-1];a.download='Colacteos_Navidad_pagina_'+String(downloadPage).padStart(2,'0')+'.png';document.body.appendChild(a);a.click();a.remove();showToast('Guardando página '+downloadPage+' de 5');
     });
     document.getElementById('shareBtn').addEventListener('click',async()=>{
       const isLocal=location.protocol==='file:';

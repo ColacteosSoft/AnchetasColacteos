@@ -12,8 +12,8 @@ if (path.dirname(output) !== root || path.basename(output) !== 'public') {
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'site-config.js'), 'utf8'), context);
 const config = JSON.parse(JSON.stringify(context.window.COLACTEOS_CATALOG_CONFIG));
-if (!config || !Array.isArray(config.pages) || config.pages.length !== 7 || !Array.isArray(config.contacts)) {
-  throw new Error('site-config.js requires seven pages and a contacts list');
+if (!config || !Array.isArray(config.pages) || config.pages.length !== 5 || !Array.isArray(config.contacts)) {
+  throw new Error('site-config.js requires five pages and a contacts list');
 }
 
 const supabaseUrl = process.env.SUPABASE_URL?.trim();
