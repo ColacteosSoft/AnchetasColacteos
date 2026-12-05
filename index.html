@@ -224,7 +224,7 @@
         </div>
         <div class="action-row">
           <button class="small-action primary" id="contactBtn"><svg viewBox="0 0 24 24"><path d="M8 3h8l3 4v14H5V7l3-4Z"/><path d="M9 11h6M9 15h6"/></svg>Contactar y pedir</button>
-          <button class="small-action" id="downloadBtn"><svg viewBox="0 0 24 24"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 18v3h16v-3"/></svg>Guardar página</button>
+          <a class="small-action" id="downloadBtn" href="Anchetas_Colacteos.pdf" download="Anchetas_Colacteos.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 18v3h16v-3"/></svg>Descargar catálogo</a>
           <button class="small-action" id="shareBtn"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5M8 13l8 5"/></svg>Compartir</button>
         </div>
       </div>
@@ -258,7 +258,6 @@
     if(!config||!Array.isArray(config.pages)||config.pages.length!==5)throw new Error('Configura las cinco páginas en site-config.js');
     const analytics=window.COLACTEOS_CATALOG_ANALYTICS;
     const assets=config.pages.map(item=>item.image);
-    const originals=config.pages.map(item=>item.download);
     document.querySelectorAll('img[data-asset]').forEach(img=>{img.src=assets[Number(img.dataset.asset)]});
     const contactOptions=document.getElementById('contactOptions');
     const callIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l1 4-2 2a15 15 0 0 0 6 6l2-2 4 1v3c0 1-.9 2-2 2C10 19 5 14 5 5c0-1 .9-2 2-2Z"/></svg>';
@@ -300,7 +299,6 @@
       leaves.forEach((s,i)=>{s.classList.toggle('flipped',i<page);s.style.zIndex=20-i;});
       label.textContent=mobile?mobileLabels[page]:spreads[spread];
       prev.disabled=current()===0;next.disabled=current()===max();
-      document.getElementById('downloadBtn').disabled=mobile&&page===0;
       dots.innerHTML=Array.from({length:max()+1},(_,i)=>`<span class="dot ${i===current()?'active':''}"></span>`).join('');
       hint.textContent=mobile?(page===0?'Toca para abrir el catálogo':'Desliza a la izquierda o toca para pasar de página'):'Haz clic a los lados o desliza para pasar las hojas';
       analytics?.showPages(visiblePages());
@@ -354,10 +352,8 @@
     document.getElementById('closeContacts').addEventListener('click',closeContacts);
     contactPanel.addEventListener('click',e=>{if(e.target===contactPanel)closeContacts()});
     document.getElementById('downloadBtn').addEventListener('click',()=>{
-      const downloadPage=mobile?page:spreadPages[spread].at(-1);
-      if(!downloadPage)return;
-      analytics?.track('download_click',downloadPage);
-      const a=document.createElement('a');a.href=originals[downloadPage-1];a.download='Colacteos_Navidad_pagina_'+String(downloadPage).padStart(2,'0')+'.png';document.body.appendChild(a);a.click();a.remove();showToast('Guardando página '+downloadPage+' de 5');
+      analytics?.track('download_click',visiblePages().at(-1)??1);
+      showToast('Descargando catálogo en PDF');
     });
     document.getElementById('shareBtn').addEventListener('click',async()=>{
       const isLocal=location.protocol==='file:';

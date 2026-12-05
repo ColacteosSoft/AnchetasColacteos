@@ -41,6 +41,7 @@ if (process.env.VERCEL || supabaseUrl || anonKey) {
 const files = [
   'index.html', 'admin.html', 'admin.css', 'catalog-analytics.js', 'music-player.js',
   'musica-navidad-original.wav', 'logo-colacteos.png',
+  'Anchetas_Colacteos.pdf',
   'Graviola-Soft-Book.otf', 'Graviola-Soft-Bold.otf',
   'Graviola-Soft-Bold-Italic.otf', 'Graviola-Soft-Black.otf',
   ...config.pages.flatMap(page => [page.image, page.download]),
